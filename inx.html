@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S K Pundir &amp; Associates — Chartered Accountants</title>
+  <meta name="description" content="Official informational website of S K Pundir &amp; Associates, Chartered Accountants. Statutory audit, GST, Income Tax, Company/LLP registration, and compliance services." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0B1F3A',
+              light: '#16325B',
+              dark: '#071426',
+            },
+            gold: {
+              DEFAULT: '#C59B27',
+              light: '#D9B64E',
+              pale: '#FBF7EB',
+            },
+            surface: '#F8FAFC',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #334155;
+      background-color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Offset anchor scroll for sticky header */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+    input[type="checkbox"] {
+      accent-color: #0B1F3A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface text-slate-700">
+
+  <!-- ==================== 1. HEADER & STICKY NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-gold shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Firm Brand (Factual text-only per ICAI norms) -->
+        <a href="#home" class="flex flex-col py-1 focus:outline-none group">
+          <span class="text-lg sm:text-xl font-bold text-navy tracking-tight group-hover:text-navy-light transition-colors">
+            S K Pundir &amp; Associates
+          </span>
+          <span class="text-xs font-semibold text-gold tracking-widest uppercase">
+            Chartered Accountants
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Primary Navigation">
+          <a href="#home" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-100 transition-colors">Home</a>
+          <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-100 transition-colors">About</a>
+          <a href="#services" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-100 transition-colors">Services</a>
+          <a href="#checklists" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-100 transition-colors">Checklists</a>
+          <a href="#due-dates" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy hover:bg-slate-100 transition-colors">Due Dates</a>
+          <a href="#contact" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white hover:bg-navy-light transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-navy hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-navy min-w-[44px] min-h-[44px]"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#home" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">Home</a>
+      <a href="#about" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">About</a>
+      <a href="#services" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">Services</a>
+      <a href="#checklists" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">Checklists</a>
+      <a href="#due-dates" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-100 hover:text-navy">Due Dates</a>
+      <a href="#contact" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-lg text-base font-semibold bg-navy text-white text-center mt-2">Contact Our Office</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="bg-navy text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-semibold uppercase tracking-widest mb-5">
+            Chartered Accountants &bull; India
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight mb-5">
+            S K PUNDIR &amp; ASSOCIATES
+          </h1>
+          <div class="w-20 h-1 bg-gold rounded-full mb-6"></div>
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+            A Chartered Accountancy firm registered with the Institute of Chartered Accountants of India (ICAI). We provide statutory audit, direct and indirect taxation, corporate and entity registration, accounting, and regulatory compliance services to individuals, firms, trusts, and corporate entities.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a
+              href="#services"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-gold text-navy font-semibold text-sm sm:text-base hover:bg-gold-light transition-colors min-h-[44px]"
+            >
+              Explore Services
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-slate-400 text-white font-medium text-sm sm:text-base hover:bg-navy-light transition-colors min-h-[44px]"
+            >
+              Contact Our Office
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION (ALL 11 SERVICES) ==================== -->
+    <section id="services" class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-2">Practice Areas</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">Professional Services</h2>
+          <p class="text-base text-slate-600">
+            Factual overview of the statutory, taxation, registration, and advisory services handled by our office in accordance with applicable Indian laws.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated cleanly via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE DOCUMENT CHECKLISTS ==================== -->
+    <section id="checklists" class="py-16 sm:py-20 bg-white border-t border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-2">Client Preparation</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">Interactive Document Checklists</h2>
+          <p class="text-base text-slate-600">
+            Select a service below to review the standard documents required. Tick off the items you have ready and copy the list for your reference before visiting the office.
+          </p>
+        </div>
+
+        <!-- Mobile Dropdown Selector -->
+        <div class="md:hidden mb-6">
+          <label for="checklist-select" class="block text-sm font-semibold text-navy mb-2">Select Service Checklist</label>
+          <select
+            id="checklist-select"
+            onchange="selectChecklist(this.value)"
+            class="w-full px-4 py-3 rounded-lg border border-slate-300 bg-white text-navy font-medium text-base focus:outline-none focus:ring-2 focus:ring-navy"
+          >
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <!-- Desktop Tab Buttons -->
+        <div id="checklist-tabs" class="hidden md:flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Document Checklist Services">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Checklist Card -->
+        <div class="bg-surface rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+            <div>
+              <h3 id="active-checklist-title" class="text-xl font-bold text-navy"></h3>
+              <p id="active-checklist-progress" class="text-sm text-slate-500 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="resetCurrentChecklist()"
+                class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-medium hover:bg-slate-100 transition-colors min-h-[44px]"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onclick="copyCurrentChecklist()"
+                class="px-4 py-2.5 rounded-lg bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors min-h-[44px]"
+              >
+                Copy Checklist
+              </button>
+            </div>
+          </div>
+
+          <div id="active-checklist-items" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STATUTORY DUE-DATE CALENDAR & OFFICIAL PORTALS ==================== -->
+    <section id="due-dates" class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-2">Compliance Reference</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">Statutory Due-Date Calendar &amp; Official Portals</h2>
+          <p class="text-base text-slate-600">
+            Recurring statutory filing timelines in India. Dates are subject to official notifications or extensions issued by CBDT, CBIC, or MCA.
+          </p>
+        </div>
+
+        <!-- Filterable Due-Date Table -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <h3 class="text-lg font-bold text-navy">Recurring Compliance Dates</h3>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter due dates">
+              <button type="button" data-filter="All" onclick="filterDueDates('All')" class="due-filter-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors min-h-[40px]">All</button>
+              <button type="button" data-filter="GST" onclick="filterDueDates('GST')" class="due-filter-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors min-h-[40px]">GST</button>
+              <button type="button" data-filter="Income Tax" onclick="filterDueDates('Income Tax')" class="due-filter-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors min-h-[40px]">Income Tax</button>
+              <button type="button" data-filter="TDS" onclick="filterDueDates('TDS')" class="due-filter-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors min-h-[40px]">TDS</button>
+              <button type="button" data-filter="ROC" onclick="filterDueDates('ROC')" class="due-filter-btn px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors min-h-[40px]">ROC</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-navy text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4 rounded-tl-lg font-semibold">Category</th>
+                  <th class="py-3.5 px-4 font-semibold">Compliance / Form</th>
+                  <th class="py-3.5 px-4 font-semibold">Frequency</th>
+                  <th class="py-3.5 px-4 rounded-tr-lg font-semibold">Standard Due Date</th>
+                </tr>
+              </thead>
+              <tbody id="due-dates-tbody" class="divide-y divide-slate-200 text-sm sm:text-base">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Official Government Portals -->
+        <div>
+          <h3 class="text-lg font-bold text-navy mb-4">Official Government &amp; Regulatory Portals</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl border border-slate-200 p-5 hover:border-gold transition-colors flex items-center justify-between shadow-sm">
+              <div>
+                <h4 class="font-semibold text-navy">Income Tax India</h4>
+                <p class="text-xs text-slate-500 mt-0.5">incometax.gov.in</p>
+              </div>
+              <span class="text-gold font-bold text-lg">&nearr;</span>
+            </a>
+
+            <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl border border-slate-200 p-5 hover:border-gold transition-colors flex items-center justify-between shadow-sm">
+              <div>
+                <h4 class="font-semibold text-navy">GST Portal</h4>
+                <p class="text-xs text-slate-500 mt-0.5">gst.gov.in</p>
+              </div>
+              <span class="text-gold font-bold text-lg">&nearr;</span>
+            </a>
+
+            <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl border border-slate-200 p-5 hover:border-gold transition-colors flex items-center justify-between shadow-sm">
+              <div>
+                <h4 class="font-semibold text-navy">MCA Portal</h4>
+                <p class="text-xs text-slate-500 mt-0.5">mca.gov.in</p>
+              </div>
+              <span class="text-gold font-bold text-lg">&nearr;</span>
+            </a>
+
+            <a href="https://www.icai.org/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-xl border border-slate-200 p-5 hover:border-gold transition-colors flex items-center justify-between shadow-sm">
+              <div>
+                <h4 class="font-semibold text-navy">ICAI Official</h4>
+                <p class="text-xs text-slate-500 mt-0.5">icai.org</p>
+              </div>
+              <span class="text-gold font-bold text-lg">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT THE FIRM SECTION ==================== -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-t border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-2">Firm Profile</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">About S K Pundir &amp; Associates</h2>
+          <p class="text-base text-slate-600">
+            Established in [2026] at [KURUKSHETRA, HARYANA], S K Pundir &amp; Associates is a Chartered Accountancy firm operating in accordance with the Chartered Accountants Act, 1949 and ICAI professional standards.
+          </p>
+        </div>
+
+        <!-- Formal Partner Profile Card -->
+ <!-- CA Partner Profile Photo -->
+<div class="w-40 sm:w-48 flex-shrink-0 mx-auto md:mx-0">
+  <img
+    src="file:///C:/Users/GAUTAM/Desktop/images/ca-sandeep.jpg.jpeg"
+    alt="CA Sandeep Kumar Pundir"
+    class="w-full h-auto rounded-lg border-2 border-gold/60 object-cover shadow-sm"
+  />
+  <p class="text-xs text-slate-500 text-center mt-2">
+    CA SANDEEP
+  </p>
+</div>
+            <!-- Partner Credentials -->
+            <div class="flex-grow w-full">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-gold mb-1">
+                Proprietor / Managing Partner
+              </span>
+              <h3 class="text-2xl font-bold text-navy mb-1">CA [SANDEEP KUMAR PUNDIR]</h3>
+              <p class="text-base font-medium text-slate-600 mb-5">Chartered Accountant</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-b border-slate-200 py-4 mb-5 text-sm sm:text-base">
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate-500">ICAI Membership No.</span>
+                  <span class="font-semibold text-navy">[562934]</span>
+                </div>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate-500">Year of Establishment</span>
+                  <span class="font-semibold text-navy">[2026]</span>
+                </div>
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-slate-500">Office Location</span>
+                  <span class="font-semibold text-navy">[KURUKSHETRA, HARYANA]</span>
+                </div>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                The firm handles statutory audits, direct and indirect tax filings, entity registrations, project reports and CMA data, representation in tax notices and appeals, and ongoing accounting and Virtual CFO compliance for businesses, trusts, and individuals. All applicable audit reports and certificates are issued with a valid ICAI UDIN.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT & ENQUIRY SECTION ==================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-2">Office Desk</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">Contact &amp; Enquiry</h2>
+          <p class="text-base text-slate-600">
+            Reach out during office hours or submit an enquiry below to schedule an appointment.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <!-- Left Column: Office Details & Map Placeholder -->
+          <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-5">
+              <div>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-1">Office Address</h3>
+                <p class="text-base font-medium text-navy leading-relaxed">
+                  S K Pundir &amp; Associates<br />
+                  [Shop No. 13, Front Part, Kailash Nagar, Gali No. 08, Thanesar, Kurukshetra, Haryana]<br />
+                  [KURUKSHETRA, HARYANA]
+                </p>
+              </div>
+
+              <div class="border-t border-slate-200 pt-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold mb-1">Office Hours</h3>
+                <p class="text-sm sm:text-base text-slate-700">Monday – Friday: 10:00 AM – 6:30 PM</p>
+                <p class="text-sm sm:text-base text-slate-700">Saturday: 10:00 AM – 2:00 PM</p>
+                <p class="text-sm text-slate-500">Sunday &amp; Public Holidays: Closed</p>
+              </div>
+
+              <div class="border-t border-slate-200 pt-4 space-y-3">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gold">Direct Contact</h3>
+                <a
+                  href="tel:+919996848950"
+                  class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-navy text-white font-medium text-sm sm:text-base hover:bg-navy-light transition-colors min-h-[44px]"
+                >
+                  Call: [+919996848950]
+                </a>
+                <a
+                  href="https://wa.me/+919996848950"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg border border-navy text-navy font-medium text-sm sm:text-base hover:bg-slate-50 transition-colors min-h-[44px]"
+                >
+                  WhatsApp: [+919996848950]
+                </a>
+                <a
+                  href="mailto:Casandeepkkr@gmail.com"
+                  class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg border border-slate-300 text-slate-700 font-medium text-sm sm:text-base hover:bg-slate-50 transition-colors min-h-[44px]"
+                >
+                  Email: [Casandeepkkr@gmail.com]
+                </a>
+              </div>
+            </div>
+
+            <!-- Google Maps Embed Placeholder -->
+            <div class="office-map">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3456.4559678558426!2d76.8579235!3d29.9663234!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390e4707f4c21719%3A0xf4037d12b6a30101!2sS%20K%20PUNDIR%20%26%20ASSOCIATES!5e0!3m2!1sen!2sin!4v1798801660431!5m2!1sen!2sin"
+    width="100%"
+    height="350"
+    style="border:0; border-radius:12px;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</div>
+            </div>
+          </div>
+
+          <!-- Right Column: Netlify-Ready Enquiry Form -->
+          <div class="lg:col-span-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <h3 class="text-xl font-bold text-navy mb-1">Office Enquiry Form</h3>
+              <p class="text-sm text-slate-500 mb-6">
+                Submit your details and select the relevant service. Our office will respond during working hours.
+              </p>
+
+              <!-- Netlify Forms ready: includes name="contact", method="POST", data-netlify="true", and hidden form-name input -->
+              <form name="contact" method="POST" data-netlify="true" id="contact-form" class="space-y-5">
+                <input type="hidden" name="form-name" value="contact" />
+
+                <div>
+                  <label for="fullName" class="block text-sm font-medium text-navy mb-1.5">Full Name <span class="text-red-600">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    required
+                    placeholder="Enter your full name"
+                    class="w-full px-4 py-3 rounded-lg border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-navy mb-1.5">Phone Number <span class="text-red-600">*</span></label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      required
+                      placeholder="+91 98XXXXXXXX"
+                      class="w-full px-4 py-3 rounded-lg border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy"
+                    />
+                  </div>
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-navy mb-1.5">Email Address <span class="text-red-600">*</span></label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      placeholder="name@example.com"
+                      class="w-full px-4 py-3 rounded-lg border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="service" class="block text-sm font-medium text-navy mb-1.5">Service Required <span class="text-red-600">*</span></label>
+                  <select
+                    id="service"
+                    name="service"
+                    required
+                    class="w-full px-4 py-3 rounded-lg border border-slate-300 text-base bg-white focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy"
+                  >
+                    <option value="">Select a service...</option>
+                    <option value="GST Registration & Returns">GST Registration &amp; Returns</option>
+                    <option value="Income Tax Returns">Income Tax Returns</option>
+                    <option value="Company / LLP / Firm Registration">Company / LLP / Firm Registration</option>
+                    <option value="Trademark Registration">Trademark Registration</option>
+                    <option value="Society / Trust / NGO Formation">Society / Trust / NGO Formation</option>
+                    <option value="Project Report / CMA Data">Project Report / CMA Data</option>
+                    <option value="Loan & Subsidy Cases">Loan &amp; Subsidy Cases</option>
+                    <option value="Audit Services">Audit Services</option>
+                    <option value="Accounting & Bookkeeping">Accounting &amp; Bookkeeping</option>
+                    <option value="Notices & Appeals">Notices &amp; Appeals</option>
+                    <option value="Virtual CFO Services">Virtual CFO Services</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="message" class="block text-sm font-medium text-navy mb-1.5">Brief Details <span class="text-red-600">*</span></label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Briefly describe your requirement (do not share passwords or OTPs)."
+                    class="w-full px-4 py-3 rounded-lg border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-navy focus:border-navy"
+                  ></textarea>
+                </div>
+
+                <div id="form-feedback" class="hidden p-3.5 rounded-lg text-sm" role="status"></div>
+
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-navy text-white font-semibold text-base hover:bg-navy-light transition-colors min-h-[44px]"
+                >
+                  Submit Enquiry
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 8. FOOTER (ICAI DISCLAIMER & PRIVACY SUMMARY) ==================== -->
+  <footer class="bg-navy text-slate-300 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-8 border-b border-slate-700/80">
+        <!-- ICAI Disclaimer -->
+        <div class="lg:col-span-2">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gold mb-2">ICAI Disclaimer</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            This website is maintained by <strong>S K Pundir &amp; Associates, Chartered Accountants</strong>, solely for informational purposes in accordance with the guidelines issued by the Institute of Chartered Accountants of India (ICAI). Nothing contained on this website is intended to be, or should be construed as, solicitation, advertisement, personal communication, or invitation to offer professional services. Statutory due dates and document checklists are provided for general reference only.
+          </p>
+        </div>
+
+        <!-- Privacy Policy Summary -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gold mb-2">Privacy Policy Summary</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Information voluntarily submitted via the contact form is used solely to respond to your enquiry or schedule an office appointment. We do not sell, rent, or disclose personal details to third parties except as required by law.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> S K Pundir &amp; Associates, Chartered Accountants. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#home" class="hover:text-white transition-colors">Home</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#checklists" class="hover:text-white transition-colors">Checklists</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-navy text-white border border-gold text-sm font-medium px-4 py-3 rounded-lg shadow-lg" role="status" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Set current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // ---------------------------------------------------------
+    // 1. MOBILE NAVIGATION TOGGLE
+    // ---------------------------------------------------------
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+      iconHamburger.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+    }
+
+    // ---------------------------------------------------------
+    // 2. ALL 11 PROFESSIONAL SERVICES
+    // ---------------------------------------------------------
+    const servicesList = [
+      {
+        title: 'GST Registration & Returns',
+        desc: 'New GST registration, monthly and quarterly return filings (GSTR-1, GSTR-3B), annual reconciliation, and indirect tax compliance.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />'
+      },
+      {
+        title: 'Income Tax Returns',
+        desc: 'Computation of taxable income and filing of Income Tax Returns (ITR) for salaried individuals, professionals, firms, and companies.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />'
+      },
+      {
+        title: 'Company / LLP / Firm Registration',
+        desc: 'Incorporation of Private Limited Companies, One Person Companies, LLPs, and Partnership Firms with statutory documentation.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />'
+      },
+      {
+        title: 'Trademark Registration',
+        desc: 'Filing of trademark applications, classification review, and handling procedural compliance for brand name and logo protection.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />'
+      },
+      {
+        title: 'Society / Trust / NGO Formation',
+        desc: 'Registration of Societies, Charitable Trusts, and Section 8 Companies, along with 12A, 80G, and CSR-1 compliance filings.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />'
+      },
+      {
+        title: 'Project Report / CMA Data',
+        desc: 'Preparation of Detailed Project Reports (DPR), Credit Monitoring Arrangement (CMA) data, and financial projections for banking requirements.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />'
+      },
+      {
+        title: 'Loan & Subsidy Cases',
+        desc: 'Financial documentation, eligibility review, and compliance support for business loans, MSME schemes, and government subsidies.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />'
+      },
+      {
+        title: 'Audit Services',
+        desc: 'Statutory audits under the Companies Act, 2013, tax audits under Section 44AB, internal audits, and trust/society audits.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />'
+      },
+      {
+        title: 'Accounting & Bookkeeping',
+        desc: 'Maintenance of books of account, ledger scrutiny, bank reconciliations, and preparation of periodic financial statements.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />'
+      },
+      {
+        title: 'Notices & Appeals',
+        desc: 'Drafting replies to Income Tax and GST notices, scrutiny assessments, rectification applications, and representation in appeals.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />'
+      },
+      {
+        title: 'Virtual CFO Services',
+        desc: 'Periodic MIS reporting, cash-flow monitoring, budgeting, and ongoing financial and statutory compliance oversight for growing enterprises.',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />'
+      }
+    ];
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = servicesList.map(service => `
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-gold transition-colors flex flex-col">
+          <div class="w-11 h-11 rounded-lg bg-navy text-gold flex items-center justify-center mb-4 flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              ${service.icon}
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">${service.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-grow">${service.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 3. INTERACTIVE DOCUMENT CHECKLISTS
+    // ---------------------------------------------------------
+    const checklistsData = {
+      'itr': {
+        label: 'ITR Filing',
+        title: 'Income Tax Return (ITR) Filing Checklist',
+        items: [
+          'PAN Card and Aadhaar Card',
+          'Form 16 / Form 16A (from employer or deductors)',
+          'Annual Information Statement (AIS) & Form 26AS',
+          'Bank Statements / Passbooks for all accounts (Financial Year)',
+          'Interest Certificates (Savings, Fixed Deposits, Post Office)',
+          'Capital Gains Statements (Shares, Mutual Funds, Property)',
+          'Deduction Proofs (LIC, PPF, ELSS, Health Insurance, Home Loan Certificate)'
+        ]
+      },
+      'gst': {
+        label: 'GST Registration',
+        title: 'GST Registration Checklist',
+        items: [
+          'PAN Card & Aadhaar Card of Proprietor / Partners / Directors',
+          'Passport-size Photograph of Authorised Signatory',
+          'Business Constitution Proof (Partnership Deed / COI / Shop Act)',
+          'Principal Place of Business Address Proof (Electricity Bill / Property Tax Receipt)',
+          'Rent Agreement or No Objection Certificate (NOC) from Property Owner',
+          'Cancelled Cheque or Bank Account Statement / Passbook'
+        ]
+      },
+      'company': {
+        label: 'Company / LLP Registration',
+        title: 'Company / LLP / Firm Registration Checklist',
+        items: [
+          'PAN Card & Aadhaar Card of all Proposed Directors / Partners',
+          'Address Proof of Directors / Partners (Bank Statement / Utility Bill < 2 months old)',
+          'Passport-size Photographs & Digital Signature Certificates (DSC)',
+          'Proposed Entity Names (2–3 preferences) & Main Business Objectives',
+          'Registered Office Address Proof (Utility Bill + Owner NOC / Rent Agreement)',
+          'Capital Contribution / Shareholding Ratio Details'
+        ]
+      },
+      'trademark': {
+        label: 'Trademark Registration',
+        title: 'Trademark Registration Checklist',
+        items: [
+          'Brand Name / Logo Copy (High-Resolution Image, if applicable)',
+          'PAN Card & Aadhaar Card of Applicant / Authorised Signatory',
+          'Business Registration Proof (MSME / Udyam Certificate for fee rebate, if eligible)',
+          'Date of First Use of the Mark (with supporting invoices, if already in use)',
+          'Description of Goods or Services (for Trademark Class selection)',
+          'Signed Form TM-48 (Power of Attorney)'
+        ]
+      },
+      'ngo': {
+        label: 'Society / Trust / NGO Formation',
+        title: 'Society / Trust / NGO Formation Checklist',
+        items: [
+          'PAN Card & Aadhaar Card of all Trustees / Governing Body Members',
+          'Passport-size Photographs & Contact Details of all Members',
+          'Proposed Name and Charitable Objectives of the Society / Trust / NGO',
+          'Registered Office Address Proof (Utility Bill + NOC from Property Owner)',
+          'Draft Trust Deed / Memorandum of Association (MOA) & Rules/By-Laws',
+          'Witness ID Proofs (for Trust Deed execution)'
+        ]
+      },
+      'loan-cma': {
+        label: 'Loan & CMA Data',
+        title: 'Project Report / CMA Data & Loan Checklist',
+        items: [
+          'Last 3 Years Audited Financial Statements & Income Tax Returns',
+          'Provisional Financials for Current Year & 12 Months Bank Statements',
+          'GST Returns Summary (Last 12 Months)',
+          'Quotations for Proposed Machinery / Equipment / Civil Work',
+          'Existing Loan Sanction Letters & Repayment Schedules',
+          'KYC Documents of Promoters & Collateral Property Details'
+        ]
+      }
+    };
+
+    let currentChecklistKey = 'itr';
+    const checkedState = {}; // Stores checked booleans per checklist key
+
+    function initChecklists() {
+      const tabsContainer = document.getElementById('checklist-tabs');
+      const selectEl = document.getElementById('checklist-select');
+
+      const keys = Object.keys(checklistsData);
+      keys.forEach(k => {
+        checkedState[k] = new Array(checklistsData[k].items.length).fill(false);
+      });
+
+      tabsContainer.innerHTML = keys.map(key => `
+        <button
+          type="button"
+          data-tab="${key}"
+          onclick="selectChecklist('${key}')"
+          class="checklist-tab-btn px-4 py-2.5 rounded-lg text-sm font-medium border transition-colors min-h-[44px]"
+        >
+          ${checklistsData[key].label}
+        </button>
+      `).join('');
+
+      selectEl.innerHTML = keys.map(key => `
+        <option value="${key}">${checklistsData[key].label}</option>
+      `).join('');
+
+      selectChecklist('itr');
+    }
+
+    function selectChecklist(key) {
+      currentChecklistKey = key;
+      document.getElementById('checklist-select').value = key;
+
+      // Update desktop tabs styling
+      document.querySelectorAll('.checklist-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === key;
+        btn.classList.toggle('bg-navy', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-navy', isActive);
+        btn.classList.toggle('bg-white', !isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+        btn.classList.toggle('border-slate-300', !isActive);
+      });
+
+      renderActiveChecklist();
+    }
+
+    function renderActiveChecklist() {
+      const data = checklistsData[currentChecklistKey];
+      const states = checkedState[currentChecklistKey];
+
+      document.getElementById('active-checklist-title').textContent = data.title;
+      updateChecklistProgress();
+
+      const container = document.getElementById('active-checklist-items');
+      container.innerHTML = data.items.map((item, idx) => `
+        <label class="flex items-start gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-gold cursor-pointer transition-colors">
+          <input
+            type="checkbox"
+            class="mt-1 w-4 h-4 rounded border-slate-300 flex-shrink-0"
+            ${states[idx] ? 'checked' : ''}
+            onchange="toggleChecklistItem(${idx}, this.checked)"
+          />
+          <span class="text-sm sm:text-base ${states[idx] ? 'line-through text-slate-400' : 'text-slate-700'}">${item}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleChecklistItem(index, isChecked) {
+      checkedState[currentChecklistKey][index] = isChecked;
+      renderActiveChecklist();
+    }
+
+    function updateChecklistProgress() {
+      const states = checkedState[currentChecklistKey];
+      const done = states.filter(Boolean).length;
+      document.getElementById('active-checklist-progress').textContent = `${done} of ${states.length} documents marked ready`;
+    }
+
+    function resetCurrentChecklist() {
+      checkedState[currentChecklistKey] = checkedState[currentChecklistKey].map(() => false);
+      renderActiveChecklist();
+      showToast('Checklist reset.');
+    }
+
+    function copyCurrentChecklist() {
+      const data = checklistsData[currentChecklistKey];
+      const states = checkedState[currentChecklistKey];
+      const lines = [data.title, 'S K Pundir & Associates (Chartered Accountants)', ''];
+      data.items.forEach((item, idx) => {
+        lines.push(`${states[idx] ? '[Ready]' : '[Pending]'} ${item}`);
+      });
+
+      const textarea = document.createElement('textarea');
+      textarea.value = lines.join('\n');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Checklist copied to clipboard.');
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ---------------------------------------------------------
+    // 4. STATUTORY DUE-DATE CALENDAR
+    // ---------------------------------------------------------
+    const dueDatesData = [
+      { category: 'TDS', form: 'TDS / TCS Monthly Deposit (for preceding month)', frequency: 'Monthly', dueDate: '7th of next month' },
+      { category: 'GST', form: 'GSTR-1 (Outward Supplies — Monthly Filers)', frequency: 'Monthly', dueDate: '11th of next month' },
+      { category: 'GST', form: 'GSTR-3B (Monthly Summary Return & Tax Payment)', frequency: 'Monthly', dueDate: '20th of next month' },
+      { category: 'Income Tax', form: 'Advance Tax Installments', frequency: 'Quarterly', dueDate: '15th Jun, 15th Sep, 15th Dec, 15th Mar' },
+      { category: 'TDS', form: 'Quarterly TDS Returns (Form 24Q / 26Q / 27Q)', frequency: 'Quarterly', dueDate: '31st Jul, 31st Oct, 31st Jan, 31st May' },
+      { category: 'Income Tax', form: 'Income Tax Return (Non-Audit Assessees)', frequency: 'Annual', dueDate: '31st July' },
+      { category: 'Income Tax', form: 'Tax Audit Report (Section 44AB)', frequency: 'Annual', dueDate: '30th September' },
+      { category: 'ROC', form: 'DIR-3 KYC (Director KYC)', frequency: 'Annual', dueDate: '30th September' },
+      { category: 'ROC', form: 'Company Annual Filings (Form AOC-4 & MGT-7)', frequency: 'Annual', dueDate: 'Within 30 / 60 days of AGM' }
+    ];
+
+    function filterDueDates(category) {
+      document.querySelectorAll('.due-filter-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === category;
+        btn.classList.toggle('bg-navy', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-navy', isActive);
+        btn.classList.toggle('bg-white', !isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+        btn.classList.toggle('border-slate-300', !isActive);
+      });
+
+      const filtered = category === 'All'
+        ? dueDatesData
+        : dueDatesData.filter(item => item.category === category);
+
+      const tbody = document.getElementById('due-dates-tbody');
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-surface transition-colors">
+          <td class="py-3.5 px-4">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-gold-pale text-navy border border-gold/40">
+              ${item.category}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 font-medium text-navy">${item.form}</td>
+          <td class="py-3.5 px-4 text-slate-600">${item.frequency}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-800">${item.dueDate}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. FORM VALIDATION (PRESERVES NETLIFY FORM SUBMISSION)
+    // ---------------------------------------------------------
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      const feedback = document.getElementById('form-feedback');
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!fullName || !phone || !email || !service || !message) {
+        e.preventDefault();
+        feedback.textContent = 'Please complete all required fields before submitting.';
+        feedback.className = 'p-3.5 rounded-lg text-sm bg-red-50 border border-red-200 text-red-700';
+        return;
+      }
+
+      if (!emailPattern.test(email)) {
+        e.preventDefault();
+        feedback.textContent = 'Please enter a valid email address.';
+        feedback.className = 'p-3.5 rounded-lg text-sm bg-red-50 border border-red-200 text-red-700';
+        return;
+      }
+
+      // If valid, allow the native POST submission so Netlify Forms captures it.
+      feedback.classList.add('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 6. TOAST HELPER
+    // ---------------------------------------------------------
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Initialize sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      initChecklists();
+      filterDueDates('All');
+    });
+  </script>
+</body>
+</html>
